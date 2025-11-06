@@ -3,6 +3,7 @@ import {
   createGenericFile,
   createSignerFromKeypair,
   generateSigner,
+  keypairIdentity,
   signerIdentity,
   sol,
   type Umi,
@@ -77,10 +78,7 @@ async function mintNft() {
 
     const wallet = loadKeypairFromFile("./nftuLPVQupTr1coaiWzNV2WC8gchv12SsRz5JV32jLf.json", umi)
     
-    const userWalletSigner = createSignerFromKeypair(umi, wallet)
-
-    umi.use(signerIdentity(userWalletSigner))
-
+    umi.use(keypairIdentity(wallet))
 
     // console.log('Airdropping 5 SOL to identity')
     // await umi.rpc.airdrop(userWalletSigner.publicKey, sol(5))
